@@ -1,42 +1,19 @@
-# Swatch Internet Time Clock — computational and historical model
+# Reading the Swatch Internet Time Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `internet` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Swatch Internet Time Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Swatch Internet Time Clock.so` |
+The reference day begins at 00:00 on a fixed UTC+01:00 offset (Biel reference time). It is divided into 1000 beats. One beat lasts 86.4 ordinary seconds. Readings are @000 through @999. The optional fractional display has hundredths of a beat, each lasting 0.864 seconds.
 
-## Maintained model
+At 23:00 UTC the reference day starts at @000. At 11:00 UTC, reference noon, the reading is @500. At 17:00 UTC it is @750. With fractional precision the noon reading is @500.00.
 
-Exact 1000-beat division of the reference day using a fixed UTC+01:00 Biel offset.
+## Calculation
 
-## Historical scope / fidelity limitation
+The clock adds a fixed 3600 seconds to the UTC day phase, takes positive modulo one day, then floors the phase scaled by either 1000 or 100000 ticks per day. It formats a three-digit beat count, optionally followed by two fractional digits, and schedules the next boundary with upward millisecond rounding.
 
-**Implemented interpretation:** Swatch Internet Time.
+## Limits
 
-**Fidelity boundary:** Not caller-local civil time.
+The caller's local offset, geographic coordinates and vertical display flag do not alter this notation. It does not observe daylight-saving adjustments to the reference offset and is not a local wall-clock display.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+This is the modern Swatch Internet Time convention, intended as a time-zone-independent notation. The fixed reference offset is not the seasonal local civil time in Switzerland.
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).

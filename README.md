@@ -4,6 +4,7 @@ Swatch Internet Time divides the day into one thousand .beats. The common refere
 
 The InfiltratorOS clock resource `internet` implements the rules in the [Swatch Internet Time Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
+- [History, cultural use, regional variants and annotated sources](docs/HISTORY.md) · also in the [manual](docs/GUIDE.pdf#page=12) from page 12
 - [Source history](SOURCE.md)
 
 ## Build and verify

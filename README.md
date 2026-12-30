@@ -1,26 +1,27 @@
 # Swatch Internet Time Clock
 
-Swatch Internet Time expresses the same worldwide instant as a number of beats, independent of the observer's time zone.
+Swatch Internet Time divides the day into one thousand .beats. The common reference meridian is Biel Mean Time in the product convention, a fixed one-hour advance on UTC. Participating users see a common reading across time zones.
 
-At 23:00 UTC the reference day starts at @000. At 11:00 UTC, reference noon, the reading is @500. At 17:00 UTC it is @750. With fractional precision the noon reading is @500.00.
+The InfiltratorOS clock resource `internet` implements the [Swatch Internet Time Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
 
-## Version 1.0.13
+- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
+- [Feature and evidence register](docs/reference/COVERAGE.md)
+- [Illustrated reading guide](docs/GUIDE.pdf)
+- [Source history](SOURCE.md)
 
-The review reproduced no clock-specific defect in the previous build. The rewrite retains the documented display rules and checks refresh boundaries, failed calls and short output buffers.
+## Build and verify
 
-This freestanding C++20 module implements the existing version 1 clock interface. It has no dynamic imports, startup constructors or runtime library dependencies. The pinned Common checkout supplies the public interface, test loader and packaging helpers. Neither build requires ICU.
-
-## Build and test
-
-Use a Linux checkout with Git, GNU Make, GCC and G++ with C++20 support, binutils, Bash and dpkg.
+Use a native GNU/Linux C++20 toolchain with Make, Bash and binutils. The public declarations are included. No Common source checkout or third-party development library is required for a normal build or test.
 
 ```sh
-git submodule update --init --recursive
-make -j4 check
-make -j4 audit-authorities
-make -j4 sanitise
+make -j2
+make check
+make audit-authorities
+make sanitise
 ```
 
-Use `make deb` for portable amd64 and `make native-deb` for a trained native package. The release workflow tests rewrite branches. Publication runs only on main.
+The portable resource is `build/Swatch Internet Time Clock.so`. Use `make deb` in a clean Git checkout for the portable Debian package or `make native-deb` for profile-guided compilation. The existing release workflow retains its source and Common revision identities.
 
-[Illustrated guide](docs/GUIDE.pdf) · [Clock model](docs/MODEL.md) · [Benchmarks](docs/COMPARISON.md) · [Verification](docs/VALIDATION.md) · [Packaging](docs/PACKAGING.md) · [Source history](SOURCE.md)
+## Model boundary
+
+This model does not follow Swiss summer time. The two fractional digits are a precision choice of the resource. A beat resets every reference day and carries no date.

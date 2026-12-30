@@ -1,19 +1,7 @@
-# Reading the Swatch Internet Time Clock
+# Swatch Internet Time Clock · model
 
-The reference day begins at 00:00 on a fixed UTC+01:00 offset (Biel reference time). It is divided into 1000 beats. One beat lasts 86.4 ordinary seconds. Readings are @000 through @999. The optional fractional display has hundredths of a beat, each lasting 0.864 seconds.
+[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
 
-At 23:00 UTC the reference day starts at @000. At 11:00 UTC, reference noon, the reading is @500. At 17:00 UTC it is @750. With fractional precision the noon reading is @500.00.
+Swatch Internet Time divides the day into one thousand .beats. The common reference meridian is Biel Mean Time in the product convention, a fixed one-hour advance on UTC. Participating users see a common reading across time zones.
 
-## Calculation
-
-The clock adds a fixed 3600 seconds to the UTC day phase, takes positive modulo one day, then floors the phase scaled by either 1000 or 100000 ticks per day. It formats a three-digit beat count, optionally followed by two fractional digits, and schedules the next boundary with upward millisecond rounding.
-
-## Limits
-
-The caller's local offset, geographic coordinates and vertical display flag do not alter this notation. It does not observe daylight-saving adjustments to the reference offset and is not a local wall-clock display.
-
-## Background
-
-This is the modern Swatch Internet Time convention, intended as a time-zone-independent notation. The fixed reference offset is not the seasonal local civil time in Switzerland.
-
-The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
+Set P=(U+3600×1000000) mod D using reduced terms. Integer beats span 86400000 microseconds. The project’s fine format divides each beat into 100 steps of 864000 microseconds. Retain whole and fractional parts by floor division. To recover UTC phase from a beat boundary subtract 3600 seconds and wrap.

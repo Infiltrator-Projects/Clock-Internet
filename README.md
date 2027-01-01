@@ -23,3 +23,7 @@ The portable resource is `build/Swatch Internet Time Clock.so`. Use `make deb` i
 ## Model boundary
 
 This model does not follow Swiss summer time. The two fractional digits are a precision choice of the resource. A beat resets every reference day and carries no date.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Swatch Internet Time.so` and `/System/Resources/Manuals/Clocks/Swatch Internet Time.pdf`. The package identifier remains `clock-internet`.
